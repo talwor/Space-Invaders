@@ -27,38 +27,17 @@ GameEngine model = new GameEngine("src/main/resources/config_easy.json");
 | `→` | Move right |
 | `Space` | Shoot (rate-limited) |
 
-## Project Structure
 
-```
-src/main/
-├── java/invaders/
-│   ├── App.java                  # Entry point
-│   ├── ConfigReader.java         # JSON config parser
-│   ├── builder/                  # Builder pattern — constructs Enemies & Bunkers
-│   ├── engine/                   # Game loop, window, keyboard input
-│   ├── entities/                 # Player, background, renderable views
-│   ├── factory/                  # Factory pattern — creates Projectiles
-│   ├── gameobject/               # Enemy, Bunker, GameObject interface
-│   ├── physics/                  # Collision, movement, 2D vectors
-│   ├── rendering/                # Renderable interface, Animator, Animation
-│   ├── state/                    # State pattern — Bunker health states
-│   └── strategy/                 # Strategy pattern — projectile movement
-└── resources/
-    ├── config_easy.json
-    ├── config_medium.json
-    ├── config_hard.json
-    └── *.png / *.wav             # Sprites and sound effects
-```
 
 ## Design Patterns
 
-**Builder** (`builder/`) — `Director` orchestrates `BunkerBuilder` and `EnemyBuilder` to assemble game objects step-by-step from JSON config data, keeping construction logic separate from the objects themselves.
+**Builder** (`builder/`):  `Director` orchestrates `BunkerBuilder` and `EnemyBuilder` to assemble game objects step-by-step from JSON config data, keeping construction logic separate from the objects themselves.
 
-**Factory** (`factory/`) — `PlayerProjectileFactory` and `EnemyProjectileFactory` both implement `ProjectileFactory`, allowing projectile creation to vary by source without changing the calling code.
+**Factory** (`factory/`): `PlayerProjectileFactory` and `EnemyProjectileFactory` both implement `ProjectileFactory`, allowing projectile creation to vary by source without changing the calling code.
 
-**State** (`state/`) — Bunkers cycle through three health states (`GreenState` → `YellowState` → `RedState`), each swapping the sprite and transitioning to the next state on hit.
+**State** (`state/`): Bunkers cycle through three health states (`GreenState` → `YellowState` → `RedState`), each swapping the sprite and transitioning to the next state on hit.
 
-**Strategy** (`strategy/`) — Enemy projectiles use interchangeable movement strategies (`SlowProjectileStrategy`, `NormalProjectileStrategy`, `FastProjectileStrategy`) assigned at construction time via the config file.
+**Strategy** (`strategy/`):  Enemy projectiles use interchangeable movement strategies (`SlowProjectileStrategy`, `NormalProjectileStrategy`, `FastProjectileStrategy`) assigned at construction time via the config file.
 
 ## Configuration
 
